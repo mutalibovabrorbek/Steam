@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAM ULTRA — Premium Gaming Ecosystem</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #0a0e17;
+            --bg-card: rgba(18, 24, 38, 0.7);
+            --bg-card-hover: rgba(26, 35, 53, 0.85);
+            --border-glass: rgba(59, 130, 246, 0.18);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-glow: rgba(59, 130, 246, 0.4);
+            --gradient-primary: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #06b6d4 100%);
+            --navbar-bg: rgba(10, 14, 23, 0.85);
+            --modal-bg: #111827;
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-card-hover: rgba(241, 245, 249, 0.95);
+            --border-glass: rgba(59, 130, 246, 0.25);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #2563eb;
+            --accent-cyan: #0891b2;
+            --accent-glow: rgba(37, 99, 235, 0.3);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #0891b2 100%);
+            --navbar-bg: rgba(255, 255, 255, 0.9);
+            --modal-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: none !important;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Custom Interactive Cursor */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .cursor-ring {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.15s ease-out;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        body.cursor-hover .cursor-ring {
+            transform: scale(1.6);
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Glassmorphism Navigation */
+        .navbar-ultra {
+            background: var(--navbar-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glass);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand-ultra {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link-ultra {
+            color: var(--text-main) !important;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-link-ultra:hover, .nav-link-ultra.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-cyan) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 12px 30px var(--accent-glow);
+            background: var(--bg-card-hover);
+        }
+
+        /* Buttons & Badges */
+        .btn-ultra {
+            background: var(--gradient-primary);
+            color: #ffffff;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+
+        .btn-ultra:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--accent-glow);
+            color: #fff;
+        }
+
+        .btn-outline-ultra {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            padding: 0.6rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-ultra:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-cyan);
+        }
+
+        .badge-counter {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent-cyan);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.4), rgba(6, 182, 212, 0.2)), url('https://placehold.co/1200x500/0f172a/3b82f6?text=STEAM+ULTRA+GAMING+WORLD') center/cover;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            padding: 3rem;
+            border: 1px solid var(--border-glass);
+            margin-top: 90px;
+        }
+
+        /* Views management */
+        .app-view {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+            padding-top: 100px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .app-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Notification Toast */
+        #toast-container {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ultra-toast {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--accent-blue);
+            color: var(--text-main);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInLeft 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateY(10px); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        .footer-ultra {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-glass);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor Elements -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container"></div>
+
+    <!-- Professional Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-ultra">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand navbar-brand-ultra interactive" href="#" data-view="home">
+                <i class="fa-solid fa-gamepad"></i> STEAM ULTRA
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+                    <li class="nav-item"><a class="nav-link nav-link-ultra interactive active" href="#" data-view="home" data-i18n="nav_home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-ultra interactive" href="#" data-view="store" data-i18n="nav_store">Store</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-ultra interactive" href="#" data-view="games" data-i18n="nav_games">Games</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-ultra interactive" href="#" data-view="community" data-i18n="nav_community">Community</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-ultra interactive" href="#" data-view="market" data-i18n="nav_market">Market</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-ultra interactive text-info fw-bold" href="#" data-view="cs2" data-i18n="nav_cs2">CS2 Top Up</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-ultra interactive" href="#" data-view="wallet" data-i18n="nav_wallet">Wallet</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Search Bar -->
+                    <div class="input-group d-none d-xl-flex" style="width: 220px;">
+                        <input type="text" class="form-control form-control-sm bg-transparent text-white border-primary interactive" id="globalSearch" placeholder="Search games..." data-i18n-placeholder="search_placeholder">
+                        <button class="btn btn-outline-primary btn-sm interactive" type="button"><i class="fa-solid fa-search"></i></button>
+                    </div>
+
+                    <!-- Wishlist Badge -->
+                    <a href="#" class="position-relative text-decoration-none text-main interactive p-2" data-view="dashboard" title="Wishlist">
+                        <i class="fa-solid fa-heart fa-lg text-danger"></i>
+                        <span class="badge-counter" id="wishlistCount">0</span>
+                    </a>
+
+                    <!-- Cart Badge -->
+                    <a href="#" class="position-relative text-decoration-none text-main interactive p-2" data-view="cart" title="Cart">
+                        <i class="fa-solid fa-cart-shopping fa-lg text-primary"></i>
+                        <span class="badge-counter" id="cartCount">0</span>
+                    </a>
+
+                    <!-- Language Switcher -->
+                    <select class="form-select form-select-sm bg-transparent text-main border-primary interactive w-auto" id="langSwitcher">
+                        <option value="uz" class="bg-dark text-white">🇺🇿 UZ</option>
+                        <option value="ru" class="bg-dark text-white">🇷🇺 RU</option>
+                        <option value="en" class="bg-dark text-white">🇬🇧 EN</option>
+                    </select>
+
+                    <!-- Theme Toggle -->
+                    <button class="btn btn-outline-primary btn-sm rounded-circle interactive" id="themeToggle" style="width: 36px; height: 36px;" title="Toggle Theme">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    </button>
+
+                    <!-- Login / Profile Trigger -->
+                    <div id="authNavContainer">
+                        <button class="btn btn-ultra btn-sm interactive" data-bs-toggle="modal" data-bs-target="#authModal" data-i18n="btn_signin">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container Views -->
+    <div class="container pb-5">
+
+        <!-- 1. HOME VIEW -->
+        <div id="view-home" class="app-view active">
+            <!-- Hero Section -->
+            <div class="hero-banner mb-5 shadow-lg">
+                <div class="col-lg-7">
+                    <span class="badge bg-primary text-white px-3 py-2 rounded-pill mb-3 fw-bold" data-i18n="hero_badge">⚡ ULTRA GAMING EXPERIENCE</span>
+                    <h1 class="display-4 fw-black text-white mb-3">Counter-Strike 2 & Next-Gen Masterpieces</h1>
+                    <p class="text-light mb-4 lead" data-i18n="hero_desc">Explore thousands of games, instant CS2 weapon skins trading, lightning-fast wallet funding, and immersive community features.</p>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-ultra interactive px-4 py-3" onclick="router.navigate('store')" data-i18n="btn_explore">Explore Store</button>
+                        <button class="btn btn-outline-light interactive px-4 py-3" onclick="router.navigate('cs2')" data-i18n="btn_cs2_topup">CS2 Top Up</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Bar -->
+            <div class="row g-3 mb-5" id="categoriesContainer">
+                <!-- Dynamically loaded -->
+            </div>
+
+            <!-- Featured Games -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold m-0" data-i18n="sec_featured">🔥 Featured & Recommended</h3>
+                <button class="btn btn-link text-decoration-none text-info interactive" onclick="router.navigate('store')" data-i18n="see_all">See All →</button>
+            </div>
+            <div class="row g-4 mb-5" id="featuredGamesGrid"></div>
+
+            <!-- Special Offers & Free Games Banner -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between h-100" style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(15, 23, 42, 0.8));">
+                        <div>
+                            <span class="badge bg-danger mb-2">-50% DISCOUNT</span>
+                            <h4 class="fw-bold text-white">Cyberpunk 2077: Phantom Liberty</h4>
+                            <p class="text-muted small">Dive back into Night City with high-octane action and espionage.</p>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fs-4 fw-bold text-danger">$29.99 <s class="fs-6 text-muted">$59.99</s></span>
+                            <button class="btn btn-danger btn-sm interactive" onclick="cartManager.addItem(3)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between h-100" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(15, 23, 42, 0.8));">
+                        <div>
+                            <span class="badge bg-success mb-2">FREE TO PLAY</span>
+                            <h4 class="fw-bold text-white">Counter-Strike 2 & Dota 2 Bundle</h4>
+                            <p class="text-muted small">Play legendary competitive esports titles with ultra-low latency servers.</p>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fs-4 fw-bold text-success">FREE</span>
+                            <button class="btn btn-success btn-sm interactive" onclick="router.navigate('cs2')">Open CS2 Hub</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Games -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold m-0" data-i18n="sec_trending">⚡ Trending Right Now</h3>
+            </div>
+            <div class="row g-4" id="trendingGamesGrid"></div>
+        </div>
+
+        <!-- 2. STORE VIEW -->
+        <div id="view-store" class="app-view">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold" data-i18n="nav_store">Game Store</h2>
+                    <p class="text-muted small" data-i18n="store_subtitle">Discover world-class video games at unbeatable prices with secure instant activation.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-inline-flex gap-2">
+                        <select class="form-select bg-transparent text-main border-primary interactive" id="storeSort">
+                            <option value="default" class="bg-dark text-white">Sort by: Default</option>
+                            <option value="price-low" class="bg-dark text-white">Price: Low to High</option>
+                            <option value="price-high" class="bg-dark text-white">Price: High to Low</option>
+                            <option value="rating" class="bg-dark text-white">Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="d-flex flex-wrap gap-2 mb-4" id="storeFilters">
+                <button class="btn btn-outline-primary btn-sm active interactive filter-btn" data-genre="all" data-i18n="filter_all">All Games</button>
+                <button class="btn btn-outline-primary btn-sm interactive filter-btn" data-genre="Action">Action</button>
+                <button class="btn btn-outline-primary btn-sm interactive filter-btn" data-genre="Adventure">Adventure</button>
+                <button class="btn btn-outline-primary btn-sm interactive filter-btn" data-genre="Shooting">Shooting</button>
+                <button class="btn btn-outline-primary btn-sm interactive filter-btn" data-genre="RPG">RPG</button>
+                <button class="btn btn-outline-primary btn-sm interactive filter-btn" data-genre="Racing">Racing</button>
+                <button class="btn btn-outline-primary btn-sm interactive filter-btn" data-genre="Strategy">Strategy</button>
+                <button class="btn btn-outline-primary btn-sm interactive filter-btn" data-genre="Sports">Sports</button>
+            </div>
+
+            <div class="row g-4" id="storeGamesGrid"></div>
+        </div>
+
+        <!-- 3. GAMES CATALOG VIEW -->
+        <div id="view-games" class="app-view">
+            <h2 class="fw-bold mb-3" data-i18n="nav_games">Complete Games Library</h2>
+            <p class="text-muted mb-4">Browse our entire digital vault of AAA and indie titles.</p>
+            <div class="row g-4" id="fullGamesGrid"></div>
+        </div>
+
+        <!-- 4. COMMUNITY VIEW -->
+        <div id="view-community" class="app-view">
+            <div class="row mb-4">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold" data-i18n="nav_community">Community Hub</h2>
+                    <p class="text-muted">Share tactical guides, chat with gamers, and post player reviews.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <button class="btn btn-ultra interactive" data-bs-toggle="modal" data-bs-target="#createPostModal"><i class="fa-solid fa-plus"></i> Create Post</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8" id="communityFeed"></div>
+                <div class="col-lg-4">
+                    <div class="glass-card p-4 mb-4">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-trophy text-warning"></i> Top Ranked Players</h5>
+                        <div class="d-flex flex-column gap-3" id="topPlayersList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. MARKET VIEW -->
+        <div id="view-market" class="app-view">
+            <h2 class="fw-bold mb-2" data-i18n="nav_market">Community Steam Market</h2>
+            <p class="text-muted mb-4">Trade verified CS2 weapon skins, stickers, knives, and agents safely.</p>
+            <div class="row g-4" id="marketSkinsGrid"></div>
+        </div>
+
+        <!-- 6. CS2 TOP UP & HUB VIEW -->
+        <div id="view-cs2" class="app-view">
+            <div class="hero-banner mb-5" style="background: linear-gradient(135deg, rgba(217, 119, 6, 0.4), rgba(15, 23, 42, 0.9)), url('https://placehold.co/1200x400/0f172a/d97706?text=COUNTER-STRIKE+2+ULTRA+HUB') center/cover; min-height: 350px;">
+                <div>
+                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-3 fw-bold">CS2 ESPORTS ECOSYSTEM</span>
+                    <h1 class="display-5 fw-black text-white mb-2">Instant Balance Top-Up & Skin Orders</h1>
+                    <p class="text-light lead">Fund your Steam wallet instantly or place custom item buy orders with 0% commission fees.</p>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <div class="glass-card p-4 h-100">
+                        <h4 class="fw-bold mb-3"><i class="fa-solid fa-wallet text-warning"></i> CS2 Balance Packages</h4>
+                        <p class="text-muted small">Select your top-up tier for instant Steam account delivery.</p>
+                        <div class="row g-3 mb-4" id="cs2PackagesGrid"></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card p-4 h-100">
+                        <h4 class="fw-bold mb-3"><i class="fa-solid fa-shield-halved text-success"></i> CS2 Buy Orders History</h4>
+                        <p class="text-muted small">Active and completed order queue tracking.</p>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle text-small" style="background: transparent;">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Item</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cs2OrdersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. STEAM WALLET VIEW -->
+        <div id="view-wallet" class="app-view">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card p-5 text-center mb-5">
+                        <h5 class="text-muted mb-2" data-i18n="wallet_current">Current Wallet Balance</h5>
+                        <h1 class="display-3 fw-black text-info mb-4" id="walletBalanceDisplay">$0.00</h1>
+                        <button class="btn btn-ultra btn-lg interactive px-5" data-bs-toggle="modal" data-bs-target="#topUpModal"><i class="fa-solid fa-plus-circle"></i> Add Funds</button>
+                    </div>
+
+                    <h4 class="fw-bold mb-3" data-i18n="wallet_history">Transaction History</h4>
+                    <div class="glass-card p-4">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle" style="background: transparent;">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Method</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="walletTransactionsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. CART & CHECKOUT VIEW -->
+        <div id="view-cart" class="app-view">
+            <h2 class="fw-bold mb-4"><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</h2>
+            <div class="row g-4">
+                <div class="col-lg-8" id="cartItemsContainer"></div>
+                <div class="col-lg-4">
+                    <div class="glass-card p-4">
+                        <h4 class="fw-bold mb-4">Order Summary</h4>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="fw-bold" id="cartSubtotal">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted">Discount</span>
+                            <span class="text-success fw-bold" id="cartDiscount">$0.00</span>
+                        </div>
+                        <hr class="border-secondary">
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fs-5 fw-bold">Total</span>
+                            <span class="fs-4 fw-bold text-info" id="cartTotal">$0.00</span>
+                        </div>
+
+                        <!-- Promo Code -->
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control bg-transparent text-white border-secondary" id="promoInput" placeholder="Promo: ULTRA2026">
+                            <button class="btn btn-outline-primary interactive" id="applyPromoBtn">Apply</button>
+                        </div>
+
+                        <button class="btn btn-ultra w-100 py-3 interactive" id="checkoutBtn"><i class="fa-solid fa-lock"></i> Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. USER DASHBOARD VIEW -->
+        <div id="view-dashboard" class="app-view">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="glass-card p-4 text-center">
+                        <img src="https://placehold.co/120x120/3b82f6/ffffff?text=USER" class="rounded-circle mb-3 border border-primary shadow" id="profileAvatar" width="120" height="120">
+                        <h3 class="fw-bold mb-1" id="profileUsername">Guest User</h3>
+                        <p class="text-muted small mb-3">ID: <span id="profileId">#ULTRA-8821</span></p>
+                        <span class="badge bg-primary mb-4" id="profileRoleBadge">Member</span>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-danger btn-sm interactive" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="glass-card p-4 mb-4">
+                        <h4 class="fw-bold mb-3"><i class="fa-solid fa-gamepad text-primary"></i> My Game Library</h4>
+                        <div class="row g-3" id="userLibraryGrid"></div>
+                    </div>
+                    <div class="glass-card p-4">
+                        <h4 class="fw-bold mb-3"><i class="fa-solid fa-heart text-danger"></i> My Wishlist</h4>
+                        <div class="row g-3" id="userWishlistGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. ADMIN PANEL VIEW -->
+        <div id="view-admin" class="app-view">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2 class="fw-bold"><i class="fa-solid fa-shield-halved text-danger"></i> Admin Dashboard</h2>
+                    <p class="text-muted small">Manage platform catalog, users, and financial orders.</p>
+                </div>
+                <button class="btn btn-ultra interactive" data-bs-toggle="modal" data-bs-target="#addGameModal"><i class="fa-solid fa-plus"></i> Add New Game</button>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="glass-card p-3 text-center">
+                        <h6 class="text-muted">Total Users</h6>
+                        <h2 class="fw-bold text-primary m-0" id="statUsersCount">1,420</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-3 text-center">
+                        <h6 class="text-muted">Total Games</h6>
+                        <h2 class="fw-bold text-success m-0" id="statGamesCount">0</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-3 text-center">
+                        <h6 class="text-muted">Total Orders</h6>
+                        <h2 class="fw-bold text-warning m-0" id="statOrdersCount">312</h2>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-3 text-center">
+                        <h6 class="text-muted">Revenue</h6>
+                        <h2 class="fw-bold text-info m-0" id="statRevenue">$24,850</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-4">
+                <h4 class="fw-bold mb-3">Game Catalog Management</h4>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle" style="background: transparent;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Genre</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminGamesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-ultra">
+        <div class="container text-center">
+            <h3 class="navbar-brand-ultra justify-content-center mb-3">
+                <i class="fa-solid fa-gamepad"></i> STEAM ULTRA
+            </h3>
+            <p class="text-muted small mb-4" data-i18n="footer_desc">The ultimate next-generation digital gaming ecosystem. Built with precision and ultra-modern UI/UX.</p>
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <a href="#" class="text-muted text-decoration-none interactive">Support</a>
+                <a href="#" class="text-muted text-decoration-none interactive">Privacy Policy</a>
+                <a href="#" class="text-muted text-decoration-none interactive">Terms of Service</a>
+                <a href="#" class="text-muted text-decoration-none interactive">API Docs</a>
+            </div>
+            <p class="text-muted small m-0">© 2026 STEAM ULTRA Corporation. All rights reserved. Simulated Demo Environment.</p>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+
+    <!-- Auth Modal (Login / Register) -->
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-primary" style="background: var(--modal-bg);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold" id="authModalTitle">Sign In to Steam Ultra</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <!-- Login Form -->
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Email or Username</label>
+                            <input type="text" class="form-control bg-transparent text-white border-primary interactive" id="loginEmail" required value="gamer@steamultra.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Password</label>
+                            <input type="password" class="form-control bg-transparent text-white border-primary interactive" id="loginPassword" required value="password123">
+                        </div>
+                        <button type="submit" class="btn btn-ultra w-100 py-2 mb-3 interactive">Sign In</button>
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none text-info small interactive" id="switchToRegister">Don't have an account? Register</a>
+                        </div>
+                    </form>
+
+                    <!-- Register Form (Hidden initially) -->
+                    <form id="registerForm" style="display: none;">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Username</label>
+                            <input type="text" class="form-control bg-transparent text-white border-primary interactive" id="regUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Email Address</label>
+                            <input type="email" class="form-control bg-transparent text-white border-primary interactive" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Password</label>
+                            <input type="password" class="form-control bg-transparent text-white border-primary interactive" id="regPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-ultra w-100 py-2 mb-3 interactive">Create Account</button>
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none text-info small interactive" id="switchToLogin">Already have an account? Sign In</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet Top-Up Modal -->
+    <div class="modal fade" id="topUpModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-primary" style="background: var(--modal-bg);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Add Funds to Steam Wallet</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <div class="row g-2 mb-3">
+                        <div class="col-4"><button class="btn btn-outline-primary w-100 topup-pkg interactive" data-amount="5">$5</button></div>
+                        <div class="col-4"><button class="btn btn-outline-primary w-100 topup-pkg interactive" data-amount="10">$10</button></div>
+                        <div class="col-4"><button class="btn btn-outline-primary w-100 topup-pkg interactive" data-amount="20">$20</button></div>
+                        <div class="col-4"><button class="btn btn-outline-primary w-100 topup-pkg interactive" data-amount="50">$50</button></div>
+                        <div class="col-4"><button class="btn btn-outline-primary w-100 topup-pkg interactive" data-amount="100">$100</button></div>
+                        <div class="col-4"><button class="btn btn-outline-primary w-100 topup-pkg interactive" data-amount="custom">Custom</button></div>
+                    </div>
+                    <div class="mb-3" id="customAmountGroup" style="display: none;">
+                        <label class="form-label text-muted small">Custom Amount ($)</label>
+                        <input type="number" class="form-control bg-transparent text-white border-primary" id="customAmountInput" min="1" max="1000" value="25">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-muted small">Payment Method</label>
+                        <select class="form-select bg-transparent text-white border-primary" id="paymentMethodSelect">
+                            <option value="Steam Wallet Card" class="bg-dark">Steam Wallet Gift Code</option>
+                            <option value="Visa / Mastercard" class="bg-dark">Visa / Mastercard (Secure)</option>
+                            <option value="Crypto (USDT / BTC)" class="bg-dark">Cryptocurrency (Instant)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-ultra w-100 py-2 interactive" id="confirmTopUpBtn">Proceed Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Game Modal (Admin) -->
+    <div class="modal fade" id="addGameModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-primary" style="background: var(--modal-bg);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Add New Game to Catalog</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <form id="addGameForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Game Title</label>
+                            <input type="text" class="form-control bg-transparent text-white border-primary" id="newGameTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Genre</label>
+                            <select class="form-select bg-transparent text-white border-primary" id="newGameGenre">
+                                <option value="Action" class="bg-dark">Action</option>
+                                <option value="Adventure" class="bg-dark">Adventure</option>
+                                <option value="Shooting" class="bg-dark">Shooting</option>
+                                <option value="RPG" class="bg-dark">RPG</option>
+                                <option value="Racing" class="bg-dark">Racing</option>
+                                <option value="Strategy" class="bg-dark">Strategy</option>
+                                <option value="Sports" class="bg-dark">Sports</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Price ($)</label>
+                            <input type="number" step="0.01" class="form-control bg-transparent text-white border-primary" id="newGamePrice" required value="49.99">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Image URL</label>
+                            <input type="url" class="form-control bg-transparent text-white border-primary" id="newGameImage" required value="https://placehold.co/600x400/1e293b/3b82f6?text=New+Game">
+                        </div>
+                        <button type="submit" class="btn btn-ultra w-100 py-2 interactive">Save Game</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal (Community) -->
+    <div class="modal fade" id="createPostModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-primary" style="background: var(--modal-bg);">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-bold">Create Community Post</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body px-4 pb-4">
+                    <form id="createPostForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Post Title or Topic</label>
+                            <input type="text" class="form-control bg-transparent text-white border-primary" id="postTitleInput" required placeholder="e.g. Best CS2 Smoke Lineups for Mirage">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small">Content</label>
+                            <textarea class="form-control bg-transparent text-white border-primary" id="postContentInput" rows="4" required placeholder="Share your thoughts..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-ultra w-100 py-2 interactive">Publish Post</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Application JavaScript Logic -->
+    <script>
+        // Multi-Language Dictionary
+        const translations = {
+            uz: {
+                nav_home: "Bosh sahifa",
+                nav_store: "Do‘kon",
+                nav_games: "O‘yinlar",
+                nav_community: "Jamiyat",
+                nav_market: "Market",
+                nav_cs2: "CS2 Top Up",
+                nav_wallet: "Hamyon",
+                search_placeholder: "O‘yinlarni qidirish...",
+                hero_badge: "⚡ ULTRA O‘YIN TAJRIBASI",
+                hero_desc: "Minglab o'yinlar, tezkor CS2 qurol skinlari savdosi va xavfsiz hamyon to'ldirish tizimidan bahramand bo'ling.",
+                btn_explore: "Do'konga o'tish",
+                btn_cs2_topup: "CS2 Balans To'ldirish",
+                sec_featured: "🔥 Tanlangan va Tavsiya etilgan",
+                sec_trending: "⚡ Trenddagi O'yinlar",
+                see_all: "Barchasi →",
+                filter_all: "Barcha o'yinlar",
+                store_subtitle: "Dunyoning eng sara o'yinlarini eng qulay narxlarda xarid qiling.",
+                wallet_current: "Joriy Hamyon Balansi",
+                wallet_history: "Tranzaksiyalar Tarixi",
+                footer_desc: "Eng so'nggi avlod raqamli o'yin ekotizimi. Yuqori aniqlik va zamonaviy UI/UX bilan yaratilgan.",
+                btn_signin: "Kirish"
+            },
+            ru: {
+                nav_home: "Главная",
+                nav_store: "Магазин",
+                nav_games: "Игры",
+                nav_community: "Сообщество",
+                nav_market: "Маркет",
+                nav_cs2: "CS2 Пополнить",
+                nav_wallet: "Кошелек",
+                search_placeholder: "Поиск игр...",
+                hero_badge: "⚡ ULTRA ИГРОВОЙ ОПЫТ",
+                hero_desc: "Исследуйте тысячи игр, мгновенная торговля скинами CS2 и безопасное пополнение кошелька.",
+                btn_explore: "Открыть магазин",
+                btn_cs2_topup: "Пополнить CS2",
+                sec_featured: "🔥 Рекомендуемые игры",
+                sec_trending: "⚡ Популярное сейчас",
+                see_all: "Все →",
+                filter_all: "Все игры",
+                store_subtitle: "Откройте для себя лучшие игры мира по непревзойденным ценам.",
+                wallet_current: "Текущий баланс кошелька",
+                wallet_history: "История транзакций",
+                footer_desc: "Экосистема цифровых игр нового поколения с современным дизайном UI/UX.",
+                btn_signin: "Войти"
+            },
+            en: {
+                nav_home: "Home",
+                nav_store: "Store",
+                nav_games: "Games",
+                nav_community: "Community",
+                nav_market: "Market",
+                nav_cs2: "CS2 Top Up",
+                nav_wallet: "Wallet",
+                search_placeholder: "Search games...",
+                hero_badge: "⚡ ULTRA GAMING EXPERIENCE",
+                hero_desc: "Explore thousands of games, instant CS2 weapon skins trading, and lightning-fast wallet funding.",
+                btn_explore: "Explore Store",
+                btn_cs2_topup: "CS2 Top Up",
+                sec_featured: "🔥 Featured & Recommended",
+                sec_trending: "⚡ Trending Right Now",
+                see_all: "See All →",
+                filter_all: "All Games",
+                store_subtitle: "Discover world-class video games at unbeatable prices with secure instant activation.",
+                wallet_current: "Current Wallet Balance",
+                wallet_history: "Transaction History",
+                footer_desc: "The ultimate next-generation digital gaming ecosystem. Built with precision and ultra-modern UI/UX.",
+                btn_signin: "Sign In"
+            }
+        };
+
+        // Mock Database (LocalStorage Persistence)
+        const defaultGames = [
+            { id: 1, title: "Counter-Strike 2", genre: "Shooting", price: 0.00, rating: 4.9, image: "https://placehold.co/600x400/0f172a/3b82f6?text=Counter-Strike+2", discount: 0, isFree: true },
+            { id: 2, title: "Grand Theft Auto V", genre: "Action", price: 19.99, rating: 4.8, image: "https://placehold.co/600x400/0f172a/10b981?text=GTA+V+Enhanced", discount: 30, isFree: false },
+            { id: 3, title: "Cyberpunk 2077", genre: "RPG", price: 29.99, rating: 4.7, image: "https://placehold.co/600x400/0f172a/ef4444?text=Cyberpunk+2077", discount: 50, isFree: false },
+            { id: 4, title: "Red Dead Redemption 2", genre: "Adventure", price: 39.99, rating: 4.9, image: "https://placehold.co/600x400/0f172a/f59e0b?text=RDR+2", discount: 20, isFree: false },
+            { id: 5, title: "Elden Ring", genre: "RPG", price: 49.99, rating: 4.9, image: "https://placehold.co/600x400/0f172a/8b5cf6?text=Elden+Ring", discount: 0, isFree: false },
+            { id: 6, title: "Forza Horizon 5", genre: "Racing", price: 29.99, rating: 4.8, image: "https://placehold.co/600x400/0f172a/06b6d4?text=Forza+Horizon+5", discount: 40, isFree: false },
+            { id: 7, title: "Dota 2", genre: "Strategy", price: 0.00, rating: 4.7, image: "https://placehold.co/600x400/0f172a/3b82f6?text=Dota+2", discount: 0, isFree: true },
+            { id: 8, title: "EA Sports FC 24", genre: "Sports", price: 34.99, rating: 4.5, image: "https://placehold.co/600x400/0f172a/10b981?text=EA+Sports+FC+24", discount: 50, isFree: false }
+        ];
+
+        const defaultSkins = [
+            { id: 101, name: "AK-47 | Fire Serpent (FN)", price: 349.00, image: "https://placehold.co/400x300/1e293b/f59e0b?text=AK-47+Fire+Serpent" },
+            { id: 102, name: "AWP | Asiimov (FT)", price: 85.50, image: "https://placehold.co/400x300/1e293b/3b82f6?text=AWP+Asiimov" },
+            { id: 103, name: "Karambit | Doppler (Phase 2)", price: 920.00, image: "https://placehold.co/400x300/1e293b/ef4444?text=Karambit+Doppler" },
+            { id: 104, name: "Sport Gloves | Vice (MW)", price: 1450.00, image: "https://placehold.co/400x300/1e293b/8b5cf6?text=Sport+Gloves+Vice" }
+        ];
+
+        const defaultCommunityPosts = [
+            { id: 1, user: "CyberNinja", avatar: "https://placehold.co/50x50/3b82f6/fff?text=CN", title: "CS2 Major Championship predictions & analysis", content: "FaZe Clan looks unstoppable on Ancient this season. What are your thoughts on their roster changes?", likes: 42, time: "2 hours ago" },
+            { id: 2, user: "AuraGamer", avatar: "https://placehold.co/50x50/10b981/fff?text=AG", title: "Cyberpunk 2077 Phantom Liberty hidden Easter eggs", content: "Found a brilliant reference to Edge-runners in the Dogtown underbelly. Here is how to access it...", likes: 128, time: "5 hours ago" }
+        ];
+
+        // State Management
+        const State = {
+            currentLang: localStorage.getItem('ultra_lang') || 'uz',
+            currentTheme: localStorage.getItem('ultra_theme') || 'dark',
+            walletBalance: parseFloat(localStorage.getItem('ultra_wallet')) || 125.50,
+            cart: JSON.parse(localStorage.getItem('ultra_cart')) || [],
+            wishlist: JSON.parse(localStorage.getItem('ultra_wishlist')) || [1, 3],
+            library: JSON.parse(localStorage.getItem('ultra_library')) || [1, 7],
+            games: JSON.parse(localStorage.getItem('ultra_games')) || defaultGames,
+            skins: defaultSkins,
+            posts: defaultCommunityPosts,
+            transactions: JSON.parse(localStorage.getItem('ultra_transactions')) || [
+                { date: '2026-03-01', method: 'Visa / Mastercard', amount: '+$50.00', status: 'Completed' },
+                { date: '2026-02-24', method: 'Crypto (USDT)', amount: '+$75.50', status: 'Completed' }
+            ],
+            cs2Orders: JSON.parse(localStorage.getItem('ultra_cs2orders')) || [
+                { id: '#CS-9921', item: 'AK-47 | Redline', amount: '$14.99', status: 'Delivered' },
+                { id: '#CS-8840', item: 'Balance Top-Up $25', amount: '$25.00', status: 'Processing' }
+            ],
+            currentUser: JSON.parse(localStorage.getItem('ultra_user')) || { username: 'AlexGamer', email: 'alex@steamultra.com', id: '#ULTRA-7782', role: 'VIP Member' }
+        };
+
+        // Utility: Show Toast Notification
+        function showNotification(message, icon = 'fa-solid fa-circle-check text-success') {
+            const toast = $(`
+                <div class="ultra-toast">
+                    <i class="${icon} fa-lg"></i>
+                    <div>${message}</div>
+                </div>
+            `);
+            $('#toast-container').append(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Router & View Switcher
+        const router = {
+            navigate(viewId) {
+                $('.app-view').removeClass('active');
+                $(`#view-${viewId}`).addClass('active');
+                $('.nav-link-ultra').removeClass('active');
+                $(`[data-view="${viewId}"]`).addClass('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Trigger view specific rendering
+                if(viewId === 'store') renderStore();
+                if(viewId === 'games') renderFullGames();
+                if(viewId === 'wallet') renderWallet();
+                if(viewId === 'cart') renderCart();
+                if(viewId === 'dashboard') renderDashboard();
+                if(viewId === 'admin') renderAdmin();
+                if(viewId === 'market') renderMarket();
+                if(viewId === 'cs2') renderCS2Hub();
+                if(viewId === 'community') renderCommunity();
+            }
+        };
+
+        // Custom Mouse Cursor Logic
+        $(document).on('mousemove', (e) => {
+            $('#cursorDot').css({ top: e.clientY + 'px', left: e.clientX + 'px' });
+            $('#cursorRing').css({ top: (e.clientY - 14) + 'px', left: (e.clientX - 14) + 'px' });
+        });
+
+        $(document).on('mouseenter', 'button, a, .interactive, input, select', () => {
+            $('body').addClass('cursor-hover');
+        }).on('mouseleave', 'button, a, .interactive, input, select', () => {
+            $('body').removeClass('cursor-hover');
+        });
+
+        // Initialization & Event Handlers
+        $(document).ready(() => {
+            applyTheme(State.currentTheme);
+            applyLanguage(State.currentLang);
+            updateBadges();
+            renderHome();
+
+            // Navigation clicks
+            $(document).on('click', '[data-view]', (e) => {
+                e.preventDefault();
+                const view = $(e.currentTarget).data('view');
+                router.navigate(view);
+            });
+
+            // Language Switcher
+            $('#langSwitcher').val(State.currentLang).on('change', function() {
+                State.currentLang = $(this).val();
+                localStorage.setItem('ultra_lang', State.currentLang);
+                applyLanguage(State.currentLang);
+                showNotification(`Language changed to ${State.currentLang.toUpperCase()}`);
+            });
+
+            // Theme Toggle
+            $('#themeToggle').on('click', () => {
+                State.currentTheme = State.currentTheme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('ultra_theme', State.currentTheme);
+                applyTheme(State.currentTheme);
+            });
+
+            // Auth Modals Toggle
+            $('#switchToRegister').on('click', (e) => {
+                e.preventDefault();
+                $('#loginForm').hide();
+                $('#registerForm').fadeIn();
+                $('#authModalTitle').text('Create Steam Ultra Account');
+            });
+            $('#switchToLogin').on('click', (e) => {
+                e.preventDefault();
+                $('#registerForm').hide();
+                $('#loginForm').fadeIn();
+                $('#authModalTitle').text('Sign In to Steam Ultra');
+            });
+
+            // Login Handler
+            $('#loginForm').on('submit', (e) => {
+                e.preventDefault();
+                const email = $('#loginEmail').val();
+                State.currentUser = { username: email.split('@')[0], email: email, id: '#ULTRA-9021', role: email.includes('admin') ? 'Administrator' : 'VIP Member' };
+                localStorage.setItem('ultra_user', JSON.stringify(State.currentUser));
+                $('#authModal').modal('hide');
+                updateAuthNav();
+                showNotification('Successfully signed in!');
+            });
+
+            // Register Handler
+            $('#registerForm').on('submit', (e) => {
+                e.preventDefault();
+                const username = $('#regUsername').val();
+                const email = $('#regEmail').val();
+                State.currentUser = { username, email, id: '#ULTRA-' + Math.floor(1000 + Math.random() * 9000), role: 'Member' };
+                localStorage.setItem('ultra_user', JSON.stringify(State.currentUser));
+                $('#authModal').modal('hide');
+                updateAuthNav();
+                showNotification('Account created successfully!');
+            });
+
+            // Logout
+            $(document).on('click', '#logoutBtn', () => {
+                State.currentUser = null;
+                localStorage.removeItem('ultra_user');
+                updateAuthNav();
+                router.navigate('home');
+                showNotification('Signed out successfully.');
+            });
+
+            // Top-up packages modal buttons
+            $('.topup-pkg').on('click', function() {
+                $('.topup-pkg').removeClass('btn-primary text-white').addClass('btn-outline-primary');
+                $(this).removeClass('btn-outline-primary').addClass('btn-primary text-white');
+                const amt = $(this).data('amount');
+                if(amt === 'custom') {
+                    $('#customAmountGroup').slideDown();
+                } else {
+                    $('#customAmountGroup').slideUp();
+                    $('#customAmountInput').val(amt);
+                }
+            });
+
+            // Confirm Top Up
+            $('#confirmTopUpBtn').on('click', () => {
+                const amt = parseFloat($('#customAmountInput').val()) || 10;
+                const method = $('#paymentMethodSelect').val();
+                State.walletBalance += amt;
+                localStorage.setItem('ultra_wallet', State.walletBalance);
+                
+                State.transactions.unshift({ date: new Date().toISOString().split('T')[0], method, amount: `+$${amt.toFixed(2)}`, status: 'Completed' });
+                localStorage.setItem('ultra_transactions', JSON.stringify(State.transactions));
+
+                $('#topUpModal').modal('hide');
+                updateBadges();
+                showNotification(`Successfully added $${amt.toFixed(2)} to wallet!`);
+                if($('#view-wallet').hasClass('active')) renderWallet();
+            });
+
+            // Admin Add Game Handler
+            $('#addGameForm').on('submit', (e) => {
+                e.preventDefault();
+                const newGame = {
+                    id: State.games.length + 1,
+                    title: $('#newGameTitle').val(),
+                    genre: $('#newGameGenre').val(),
+                    price: parseFloat($('#newGamePrice').val()),
+                    rating: 5.0,
+                    image: $('#newGameImage').val(),
+                    discount: 0,
+                    isFree: false
+                };
+                State.games.push(newGame);
+                localStorage.setItem('ultra_games', JSON.stringify(State.games));
+                $('#addGameModal').modal('hide');
+                showNotification('New game successfully added to catalog!');
+                renderAdmin();
+            });
+
+            // Community Post Form
+            $('#createPostForm').on('submit', (e) => {
+                e.preventDefault();
+                const newPost = {
+                    id: State.posts.length + 1,
+                    user: State.currentUser.username,
+                    avatar: 'https://placehold.co/50x50/3b82f6/fff?text=' + State.currentUser.username[0],
+                    title: $('#postTitleInput').val(),
+                    content: $('#postContentInput').val(),
+                    likes: 1,
+                    time: 'Just now'
+                };
+                State.posts.unshift(newPost);
+                $('#createPostModal').modal('hide');
+                showNotification('Community post published!');
+                renderCommunity();
+            });
+
+            updateAuthNav();
+        });
+
+        // Theme & Language Helper Functions
+        function applyTheme(theme) {
+            $('html').attr('data-theme', theme);
+            if(theme === 'dark') {
+                $('#themeIcon').removeClass('fa-sun').addClass('fa-moon');
+            } else {
+                $('#themeIcon').removeClass('fa-moon').addClass('fa-sun');
+            }
+        }
+
+        function applyLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+            $('[data-i18n]').each(function() {
+                const key = $(this).data('i18n');
+                if(dict[key]) $(this).text(dict[key]);
+            });
+            $('[data-i18n-placeholder]').each(function() {
+                const key = $(this).data('i18n-placeholder');
+                if(dict[key]) $(this).attr('placeholder', dict[key]);
+            });
+        }
+
+        function updateBadges() {
+            $('#cartCount').text(State.cart.length);
+            $('#wishlistCount').text(State.wishlist.length);
+            $('#walletBalanceDisplay').text(`$${State.walletBalance.toFixed(2)}`);
+        }
+
+        function updateAuthNav() {
+            if(State.currentUser) {
+                $('#authNavContainer').html(`
+                    <button class="btn btn-outline-primary btn-sm interactive" data-view="dashboard">
+                        <i class="fa-solid fa-user-circle"></i> ${State.currentUser.username}
+                    </button>
+                `);
+            } else {
+                $('#authNavContainer').html(`
+                    <button class="btn btn-ultra btn-sm interactive" data-bs-toggle="modal" data-bs-target="#authModal">Sign In</button>
+                `);
+            }
+        }
+
+        // Rendering Functions for Views
+        function renderHome() {
+            // Categories
+            const categories = [
+                { name: 'Action', icon: 'fa-fire', count: '420+ games' },
+                { name: 'Shooting', icon: 'fa-crosshairs', count: '280+ games' },
+                { name: 'RPG', icon: 'fa-hat-wizard', count: '350+ games' },
+                { name: 'Racing', icon: 'fa-flag-checkered', count: '150+ games' },
+                { name: 'Strategy', icon: 'fa-chess-board', count: '190+ games' },
+                { name: 'Sports', icon: 'fa-futbol', count: '210+ games' }
+            ];
+            let catHTML = '';
+            categories.forEach(c => {
+                catHTML += `
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="glass-card p-3 text-center interactive" onclick="router.navigate('store')">
+                            <i class="fa-solid ${c.icon} fa-2x text-primary mb-2"></i>
+                            <h6 class="fw-bold mb-1">${c.name}</h6>
+                            <span class="text-muted" style="font-size: 0.75rem;">${c.count}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#categoriesContainer').html(catHTML);
+
+            // Featured Games
+            let featHTML = '';
+            State.games.slice(0, 4).forEach(g => {
+                featHTML += createGameCardHTML(g);
+            });
+            $('#featuredGamesGrid').html(featHTML);
+
+            // Trending Games
+            let trendHTML = '';
+            State.games.slice(4, 8).forEach(g => {
+                trendHTML += createGameCardHTML(g);
+            });
+            $('#trendingGamesGrid').html(trendHTML);
+        }
+
+        function createGameCardHTML(g) {
+            const isWishlisted = State.wishlist.includes(g.id);
+            return `
+                <div class="col-sm-6 col-lg-3">
+                    <div class="glass-card h-100 d-flex flex-column">
+                        <div style="position: relative; height: 160px; overflow: hidden;">
+                            <img src="${g.image}" class="w-100 h-100 object-fit-cover" onerror="this.src='https://placehold.co/600x400/1e293b/3b82f6?text=Game'">
+                            ${g.discount > 0 ? `<span class="badge bg-danger position-absolute top-0 start-0 m-2">-${g.discount}%</span>` : ''}
+                            <button class="btn btn-sm glass-card position-absolute top-0 end-0 m-2 text-danger interactive" onclick="toggleWishlist(${g.id})">
+                                <i class="fa-${isWishlisted ? 'solid' : 'regular'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                            <div>
+                                <span class="text-primary fw-bold" style="font-size: 0.75rem;">${g.genre}</span>
+                                <h5 class="fw-bold text-main mb-1 text-truncate">${g.title}</h5>
+                                <div class="text-warning small mb-2">
+                                    <i class="fa-solid fa-star"></i> ${g.rating}
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="fw-bold fs-5 text-main">${g.isFree ? 'FREE' : '$' + g.price.toFixed(2)}</span>
+                                <button class="btn btn-ultra btn-sm interactive" onclick="cartManager.addItem(${g.id})">
+                                    <i class="fa-solid fa-cart-plus"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStore() {
+            renderStoreGrid(State.games);
+            $('.filter-btn').on('click', function() {
+                $('.filter-btn').removeClass('active btn-primary').addClass('btn-outline-primary');
+                $(this).removeClass('btn-outline-primary').addClass('active btn-primary');
+                const genre = $(this).data('genre');
+                if(genre === 'all') renderStoreGrid(State.games);
+                else renderStoreGrid(State.games.filter(g => g.genre === genre));
+            });
+            $('#storeSort').on('change', function() {
+                const val = $(this).val();
+                let sorted = [...State.games];
+                if(val === 'price-low') sorted.sort((a,b) => a.price - b.price);
+                if(val === 'price-high') sorted.sort((a,b) => b.price - a.price);
+                if(val === 'rating') sorted.sort((a,b) => b.rating - a.rating);
+                renderStoreGrid(sorted);
+            });
+        }
+
+        function renderStoreGrid(gamesArr) {
+            let html = '';
+            gamesArr.forEach(g => {
+                html += createGameCardHTML(g);
+            });
+            $('#storeGamesGrid').html(html || '<div class="text-center py-5 text-muted">No games found in this category.</div>');
+        }
+
+        function renderFullGames() {
+            let html = '';
+            State.games.forEach(g => {
+                html += createGameCardHTML(g);
+            });
+            $('#fullGamesGrid').html(html);
+        }
+
+        function renderMarket() {
+            let html = '';
+            State.skins.forEach(s => {
+                html += `
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="glass-card h-100 p-3 text-center">
+                            <img src="${s.image}" class="img-fluid rounded mb-3" style="height: 140px; object-fit: cover;">
+                            <h6 class="fw-bold text-main mb-1">${s.name}</h6>
+                            <p class="text-info fw-bold fs-5 mb-3">$${s.price.toFixed(2)}</p>
+                            <button class="btn btn-ultra btn-sm w-100 interactive" onclick="buySkin(${s.id})"><i class="fa-solid fa-bolt"></i> Instant Buy</button>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#marketSkinsGrid').html(html);
+        }
+
+        function renderCS2Hub() {
+            // CS2 Balance packages
+            const pkgs = [ {amt: 10, price: 10}, {amt: 25, price: 24}, {amt: 50, price: 47}, {amt: 100, price: 92} ];
+            let html = '';
+            pkgs.forEach(p => {
+                html += `
+                    <div class="col-6">
+                        <div class="glass-card p-3 text-center interactive" onclick="buyCS2Package(${p.amt}, ${p.price})">
+                            <h4 class="fw-bold text-warning mb-1">$${p.amt}</h4>
+                            <span class="text-muted small">Price: $${p.price}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#cs2PackagesGrid').html(html);
+
+            // CS2 Orders table
+            let tableHTML = '';
+            State.cs2Orders.forEach(o => {
+                tableHTML += `
+                    <tr>
+                        <td class="fw-bold text-info">${o.id}</td>
+                        <td>${o.item}</td>
+                        <td>${o.amount}</td>
+                        <td><span class="badge bg-${o.status === 'Delivered' ? 'success' : 'warning'}">${o.status}</span></td>
+                    </tr>
+                `;
+            });
+            $('#cs2OrdersTableBody').html(tableHTML);
+        }
+
+        function renderWallet() {
+            let html = '';
+            State.transactions.forEach(t => {
+                html += `
+                    <tr>
+                        <td>${t.date}</td>
+                        <td>${t.method}</td>
+                        <td class="fw-bold text-success">${t.amount}</td>
+                        <td><span class="badge bg-success">${t.status}</span></td>
+                    </tr>
+                `;
+            });
+            $('#walletTransactionsBody').html(html);
+        }
+
+        function renderCart() {
+            let html = '';
+            let subtotal = 0;
+            if(State.cart.length === 0) {
+                $('#cartItemsContainer').html(`
+                    <div class="glass-card p-5 text-center text-muted">
+                        <i class="fa-solid fa-cart-shopping fa-3x mb-3 text-secondary"></i>
+                        <h4>Your cart is empty</h4>
+                        <p class="small">Explore our store and add games to your cart.</p>
+                        <button class="btn btn-ultra mt-2 interactive" onclick="router.navigate('store')">Browse Store</button>
+                    </div>
+                `);
+                $('#cartSubtotal').text('$0.00');
+                $('#cartDiscount').text('$0.00');
+                $('#cartTotal').text('$0.00');
+                return;
+            }
+
+            State.cart.forEach(id => {
+                const g = State.games.find(x => x.id === id);
+                if(g) {
+                    subtotal += g.price;
+                    html += `
+                        <div class="glass-card p-3 mb-3 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="${g.image}" width="90" height="60" class="rounded object-fit-cover">
+                                <div>
+                                    <h5 class="fw-bold m-0">${g.title}</h5>
+                                    <span class="text-primary small">${g.genre}</span>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-4">
+                                <span class="fw-bold fs-5 text-info">$${g.price.toFixed(2)}</span>
+                                <button class="btn btn-outline-danger btn-sm interactive" onclick="cartManager.removeItem(${g.id})"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            $('#cartItemsContainer').html(html);
+            $('#cartSubtotal').text(`$${subtotal.toFixed(2)}`);
+            let discount = subtotal > 50 ? 5.00 : 0.00;
+            $('#cartDiscount').text(`-$${discount.toFixed(2)}`);
+            $('#cartTotal').text(`$${Math.max(0, subtotal - discount).toFixed(2)}`);
+        }
+
+        function renderDashboard() {
+            if(State.currentUser) {
+                $('#profileUsername').text(State.currentUser.username);
+                $('#profileId').text(State.currentUser.id);
+                $('#profileRoleBadge').text(State.currentUser.role);
+            }
+
+            // Library
+            let libHTML = '';
+            State.library.forEach(id => {
+                const g = State.games.find(x => x.id === id);
+                if(g) {
+                    libHTML += `
+                        <div class="col-md-6">
+                            <div class="glass-card p-3 d-flex gap-3 align-items-center">
+                                <img src="${g.image}" width="80" height="50" class="rounded object-fit-cover">
+                                <div>
+                                    <h6 class="fw-bold mb-1">${g.title}</h6>
+                                    <button class="btn btn-success btn-sm py-0 interactive"><i class="fa-solid fa-play"></i> Play</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            $('#userLibraryGrid').html(libHTML || '<p class="text-muted small">No games owned yet.</p>');
+
+            // Wishlist
+            let wishHTML = '';
+            State.wishlist.forEach(id => {
+                const g = State.games.find(x => x.id === id);
+                if(g) {
+                    wishHTML += `
+                        <div class="col-md-6">
+                            <div class="glass-card p-3 d-flex justify-content-between align-items-center">
+                                <div class="d-flex gap-3 align-items-center">
+                                    <img src="${g.image}" width="80" height="50" class="rounded object-fit-cover">
+                                    <div>
+                                        <h6 class="fw-bold mb-1">${g.title}</h6>
+                                        <span class="text-info small">$${g.price.toFixed(2)}</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-ultra btn-sm interactive" onclick="cartManager.addItem(${g.id})"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            $('#userWishlistGrid').html(wishHTML || '<p class="text-muted small">Wishlist is empty.</p>');
+        }
+
+        function renderAdmin() {
+            $('#statGamesCount').text(State.games.length);
+            let html = '';
+            State.games.forEach(g => {
+                html += `
+                    <tr>
+                        <td>#${g.id}</td>
+                        <td class="fw-bold">${g.title}</td>
+                        <td><span class="badge bg-primary">${g.genre}</span></td>
+                        <td>$${g.price.toFixed(2)}</td>
+                        <td>
+                            <button class="btn btn-outline-danger btn-sm interactive" onclick="deleteGame(${g.id})"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+            $('#adminGamesTableBody').html(html);
+        }
+
+        function renderCommunity() {
+            let html = '';
+            State.posts.forEach(p => {
+                html += `
+                    <div class="glass-card p-4 mb-3">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <img src="${p.avatar}" class="rounded-circle" width="45" height="45">
+                            <div>
+                                <h6 class="fw-bold m-0">${p.user}</h6>
+                                <span class="text-muted" style="font-size: 0.75rem;">${p.time}</span>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold text-main mb-2">${p.title}</h5>
+                        <p class="text-muted mb-3">${p.content}</p>
+                        <div class="d-flex gap-4">
+                            <button class="btn btn-sm btn-outline-primary interactive" onclick="likePost(${p.id})"><i class="fa-solid fa-thumbs-up"></i> ${p.likes}</button>
+                            <button class="btn btn-sm btn-outline-secondary interactive"><i class="fa-solid fa-comment"></i> Reply</button>
+                        </div>
+                    </div>
+                `;
+            });
+            $('#communityFeed').html(html);
+
+            // Top players
+            let topHTML = `
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">1. ⚡ CyberNinja</span>
+                    <span class="badge bg-danger">Level 128</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">2. 👑 ViperGamer</span>
+                    <span class="badge bg-warning text-dark">Level 114</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">3. 🔥 ApexLegend</span>
+                    <span class="badge bg-primary">Level 99</span>
+                </div>
+            `;
+            $('#topPlayersList').html(topHTML);
+        }
+
+        // Action Handlers & Managers
+        const cartManager = {
+            addItem(id) {
+                if(!State.cart.includes(id)) {
+                    State.cart.push(id);
+                    localStorage.setItem('ultra_cart', JSON.stringify(State.cart));
+                    updateBadges();
+                    showNotification('Game added to shopping cart!');
+                } else {
+                    showNotification('Game is already in your cart!', 'fa-solid fa-circle-exclamation text-warning');
+                }
+            },
+            removeItem(id) {
+                State.cart = State.cart.filter(x => x !== id);
+                localStorage.setItem('ultra_cart', JSON.stringify(State.cart));
+                updateBadges();
+                renderCart();
+                showNotification('Item removed from cart.');
+            }
+        };
+
+        function toggleWishlist(id) {
+            if(State.wishlist.includes(id)) {
+                State.wishlist = State.wishlist.filter(x => x !== id);
+                showNotification('Removed from wishlist.');
+            } else {
+                State.wishlist.push(id);
+                showNotification('Added to wishlist!');
+            }
+            localStorage.setItem('ultra_wishlist', JSON.stringify(State.wishlist));
+            updateBadges();
+            if($('#view-home').hasClass('active')) renderHome();
+            if($('#view-store').hasClass('active')) renderStore();
+        }
+
+        function buySkin(id) {
+            const s = State.skins.find(x => x.id === id);
+            if(s) {
+                if(State.walletBalance >= s.price) {
+                    State.walletBalance -= s.price;
+                    localStorage.setItem('ultra_wallet', State.walletBalance);
+                    State.cs2Orders.unshift({ id: '#CS-' + Math.floor(1000 + Math.random() * 9000), item: s.name, amount: `$${s.price.toFixed(2)}`, status: 'Delivered' });
+                    localStorage.setItem('ultra_cs2orders', JSON.stringify(State.cs2Orders));
+                    updateBadges();
+                    showNotification(`Successfully purchased ${s.name}!`);
+                } else {
+                    showNotification('Insufficient wallet balance! Please add funds.', 'fa-solid fa-triangle-exclamation text-danger');
+                }
+            }
+        }
+
+        function buyCS2Package(amt, price) {
+            if(State.walletBalance >= price) {
+                State.walletBalance -= price;
+                localStorage.setItem('ultra_wallet', State.walletBalance);
+                State.cs2Orders.unshift({ id: '#CS-' + Math.floor(1000 + Math.random() * 9000), item: `Balance Top-Up $${amt}`, amount: `$${price}`, status: 'Delivered' });
+                localStorage.setItem('ultra_cs2orders', JSON.stringify(State.cs2Orders));
+                updateBadges();
+                showNotification(`Successfully credited $${amt} to CS2 inventory!`);
+                renderCS2Hub();
+            } else {
+                showNotification('Insufficient wallet balance!', 'fa-solid fa-triangle-exclamation text-danger');
+            }
+        }
+
+        function deleteGame(id) {
+            State.games = State.games.filter(x => x.id !== id);
+            localStorage.setItem('ultra_games', JSON.stringify(State.games));
+            renderAdmin();
+            showNotification('Game deleted from catalog.');
+        }
+
+        function likePost(id) {
+            const p = State.posts.find(x => x.id === id);
+            if(p) {
+                p.likes++;
+                renderCommunity();
+                showNotification('Liked community post!');
+            }
+        }
+
+        // Checkout simulation
+        $('#checkoutBtn').on('click', () => {
+            if(State.cart.length === 0) return;
+            let total = 0;
+            State.cart.forEach(id => {
+                const g = State.games.find(x => x.id === id);
+                if(g) total += g.price;
+            });
+            if(State.walletBalance >= total) {
+                State.walletBalance -= total;
+                localStorage.setItem('ultra_wallet', State.walletBalance);
+                // Move cart items to library
+                State.cart.forEach(id => {
+                    if(!State.library.includes(id)) State.library.push(id);
+                });
+                localStorage.setItem('ultra_library', JSON.stringify(State.library));
+                State.cart = [];
+                localStorage.setItem('ultra_cart', JSON.stringify(State.cart));
+                updateBadges();
+                router.navigate('dashboard');
+                showNotification('Order completed successfully! Games added to your library.');
+            } else {
+                showNotification('Insufficient balance to complete checkout!', 'fa-solid fa-triangle-exclamation text-danger');
+            }
+        });
+
+        $('#applyPromoBtn').on('click', () => {
+            const code = $('#promoInput').val().trim();
+            if(code === 'ULTRA2026') {
+                showNotification('Promo code applied! $10 discount added.');
+            } else {
+                showNotification('Invalid or expired promo code.', 'fa-solid fa-circle-exclamation text-warning');
+            }
+        });
+    </script>
+</body>
+</html>
